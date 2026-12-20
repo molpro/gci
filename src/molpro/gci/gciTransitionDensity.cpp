@@ -559,8 +559,11 @@ molpro::Operator TransitionDensity::density(const Wavefunction &w) const {
   double *out = &((*result.O1(true).data())[0]);
   const double *a = &at(0);
   const double *b = &(w.buffer[w.blockOffset(syma)]);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations" // the legacy CBLAS interface is used deliberately
   cblas_dgemm(CblasColMajor, CblasTrans, CblasNoTrans, m_excitations, 1, m_nsa * m_nsb, 1, a, 1, b, m_nsa * m_nsb,
               false ? 1 : 0, out, m_excitations);
+#pragma GCC diagnostic pop
   return result;
 }
 
