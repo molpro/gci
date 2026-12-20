@@ -591,6 +591,8 @@ void MXM(double *Out, const double *A, const double *B, uint nRows, uint nLink, 
   const bool debug = false;
   auto prof = profiler->push("MXM");
   prof += 2 * nLink * size_t(nCols) * nRows;
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations" // the legacy CBLAS interface is used deliberately
   if (nStrideLink < 0) {
     if (debug && AddToDest)
       cout << "MXM initial Out\n" << Eigen::Map<Eigen::MatrixXd>(Out, nRows, nCols) << std::endl;
@@ -605,6 +607,7 @@ void MXM(double *Out, const double *A, const double *B, uint nRows, uint nLink, 
     cblas_dgemm(CblasColMajor, CblasTrans, CblasNoTrans, nRows, nCols, nLink, 1, A, static_cast<uint>(nStrideLink), B,
                 nLink, AddToDest ? 1 : 0, Out, nRows);
   }
+#pragma GCC diagnostic pop
   if (debug) {
     cout << "MXM B\n" << Eigen::Map<const Eigen::MatrixXd>(B, nLink, nCols) << std::endl;
     cout << "MXM Out\n" << Eigen::Map<Eigen::MatrixXd>(Out, nRows, nCols) << std::endl;
