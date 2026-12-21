@@ -474,10 +474,7 @@ std::vector<double> Run::run() {
     } else if (options.parameter("SIMPLIFIED", 1)) {
       auto solver = linalg::itsolv::create_LinearEigensystem<Wavefunction, Wavefunction>(
           "Davidson", "max_size_qspace=10", make_handlers());
-      auto verbosity = options.parameter("SOLVER_VERBOSITY",1);
-      if (verbosity == 0) solver->set_verbosity(linalg::itsolv::Verbosity::Summary);
-      if (verbosity == 1) solver->set_verbosity(linalg::itsolv::Verbosity::Iteration);
-      if (verbosity > 1) solver->set_verbosity(linalg::itsolv::Verbosity::Detailed);
+      solver->set_verbosity(options.parameter("SOLVER_VERBOSITY", 1) + 1);
       solver->set_n_roots(options.parameter("NSTATE", 1));
       solver->set_max_iter(options.parameter("MAXIT", 1000));
       solver->set_convergence_threshold(options.parameter("CONVERGENCE_THRESHOLD", 1e-5));
